@@ -2,15 +2,15 @@
 
 A full-stack personal finance management app with AI-powered transaction detection. Built with the MERN stack and Groq LLM natural-language transaction parsing.
 
-🔗 **Live Demo:** [my-financetracker-app-2026.vercel.app](https://my-financetracker-app-2026.vercel.app)
-📦 **Repo:** [github.com/awanishmani26/Finance-Tracker](https://github.com/awanishmani26/Finance-Tracker)
+🔗 **Live Demo:** [my-financetracker-app-2026.vercel.app](https://finance-tracker-llm.vercel.app)
+📦 **Repo:** [github.com/awanishmani26/Finance-Tracker](https://github.com/awanishmani26/Finance-Tracker-LLM)
 
 ---
 
 ## Features
 
 - **JWT Authentication** — register, login, session persistence via `sessionStorage`
-- **AI Transaction Input (Groq LLM)** — type natural language like `"five hundred spent on grocery"` or `"got cashback on swiggy 120"`, and the backend LLM service auto-detects `type`, `category`, numeric `amount` (including word numbers), relative `date`, and `icon`
+- **AI Transaction Input (Groq LLM)** — type natural language like `"Salary Credited 50000"` or `"spent 5000 on grocery"`, and the backend LLM service auto-detects `type`, `category`, numeric `amount` (including word numbers), relative `date`, and `icon`
 - **Amount Validation** — rejects entries without a valid amount and prompts the user to provide one
 - **Income & Expense Management** — add, view, delete transactions, and export to `.xlsx`
 - **Dashboard Analytics** — balance summary, bar chart (last 30 days expenses), pie chart (last 60 days income), recent transactions
@@ -78,13 +78,13 @@ Natural-language transaction notes sent to `POST /api/v1/ai/process` go through 
    cd backend
    npm install
    ```
-   Create `backend/.env` (see `backend/.env.example`):
+   Create `backend/.env`
    - `PORT=5000`
    - `MONGO_URI` — MongoDB Atlas connection string
    - `JWT_SECRET` — random secret key
    - `CLIENT_URL=http://localhost:5173`
    - `GROQ_API_KEY` — your Groq API key
-   - `GROQ_MODEL=openai/gpt-oss-20b` *(optional, defaults to `openai/gpt-oss-20b`)*
+   - `GROQ_MODEL=openai/gpt-oss-20b` 
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
 
    Start backend: `npm run dev`
